@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>Not so scary</title>
+<meta name="description" content="Ett litet 3D-spel om en mörk grotta, många ögon och sex väldigt gosiga djur.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%2314121f'/><circle cx='10' cy='16' r='5' fill='%23ffa63d'/><circle cx='22' cy='16' r='5' fill='%23ffa63d'/><ellipse cx='10' cy='16' rx='1.7' ry='4'/><ellipse cx='22' cy='16' rx='1.7' ry='4'/></svg>">
+<link rel="stylesheet" href="/src/style.css">
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="vignette"></div>
+<div id="glare"></div>
+
+<div id="hud" hidden>
+  <div id="friends" aria-label="Vänner"></div>
+  <div id="caption" role="status"></div>
+  <div id="prompt"></div>
+  <div id="bubble"></div>
+  <div id="banner"><b>Inte så läskigt!</b><span>Alla sex är dina vänner nu.</span></div>
+</div>
+
+<div id="touch" hidden>
+  <div id="stick"><i></i></div>
+  <button id="petBtn">Klappa</button>
+</div>
+
+<main id="menu">
+  <h1><span>Not</span> <span>so</span> <span>scary</span></h1>
+  <p id="lead">Det är mörkt här inne. Någon tittar på dig.</p>
+  <button id="start">Gå in i grottan</button>
+  <button id="restart" hidden>Börja om</button>
+  <dl id="keys">
+    <div><dt>W A S D</dt><dd>gå</dd></div>
+    <div><dt>Mus</dt><dd>titta</dd></div>
+    <div><dt>Shift</dt><dd>spring</dd></div>
+    <div><dt>E / klick</dt><dd>klappa</dd></div>
+    <div><dt>M</dt><dd>ljud av/på</dd></div>
+  </dl>
+  <p id="keysTouch">Dra till vänster för att gå, till höger för att titta.</p>
+  <p class="small">Hörlurar gör det både läskigare och gulligare.</p>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

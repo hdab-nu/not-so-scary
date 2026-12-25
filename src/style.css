@@ -1,0 +1,62 @@
+:root { --round: "Baloo 2", "Arial Rounded MT Bold", "Nunito", "Segoe UI", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #05060a; color: #fff; font-family: var(--round); touch-action: none; user-select: none; -webkit-user-select: none; }
+#game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+#vignette, #glare { position: fixed; inset: 0; pointer-events: none; }
+#vignette { background: radial-gradient(ellipse at center, transparent 35%, rgba(0,0,5,.88) 100%); }
+#glare { background: #fffbe6; opacity: 0; }
+
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#friends { position: absolute; top: max(16px, env(safe-area-inset-top)); left: 0; right: 0; display: flex; justify-content: center; gap: 10px; }
+#friends i { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-size: 26px; line-height: 1; background: rgba(10,12,24,.5); transition: background .5s, transform .5s cubic-bezier(.3,1.8,.5,1); }
+#friends i::before { content: attr(data-q); color: #8e97b5; font-size: 20px; font-weight: 700; }
+#friends i.seen::before { content: attr(data-face); font-size: 26px; filter: brightness(0) opacity(.55); }
+#friends i.seen { background: rgba(255,255,255,.4); }
+#friends i.friend { background: #fff; transform: scale(1.14); }
+#friends i.friend::before { filter: none; }
+
+#caption { position: absolute; left: 50%; bottom: 15%; transform: translateX(-50%); max-width: min(34em, 90vw); text-align: center; font-size: clamp(18px, 2.4vw, 25px); line-height: 1.35; -webkit-text-stroke: 5px rgba(24,22,48,.6); paint-order: stroke fill; stroke-linejoin: round; opacity: 0; transition: opacity .5s; text-wrap: balance; }
+#caption.on { opacity: 1; }
+#caption.sound { font-style: italic; color: #c4cbe4; letter-spacing: .04em; }
+#prompt { position: absolute; left: 50%; bottom: 6%; transform: translateX(-50%); padding: 8px 20px; border-radius: 99px; background: #fff; color: #6b3650; font-weight: 700; font-size: 19px; opacity: 0; transition: opacity .15s; white-space: nowrap; }
+#prompt.on { opacity: 1; }
+#bubble { position: absolute; left: 0; top: 0; max-width: 270px; padding: 12px 18px; border-radius: 20px; background: #fff; color: #4b2d3f; font-size: 18px; line-height: 1.3; font-weight: 600; text-align: center; opacity: 0; transition: opacity .25s; }
+#bubble::after { content: ""; position: absolute; left: 50%; bottom: -9px; width: 20px; height: 20px; margin-left: -10px; background: #fff; border-radius: 4px; transform: rotate(45deg); }
+#bubble.on { opacity: 1; }
+#banner { position: absolute; left: 50%; top: 19%; transform: translate(-50%, -20px) scale(.8); opacity: 0; text-align: center; transition: opacity .6s, transform .7s cubic-bezier(.3,1.7,.5,1); }
+#banner.on { opacity: 1; transform: translate(-50%, 0); }
+#banner b { display: block; font-size: clamp(38px, 7.5vw, 88px); line-height: 1; white-space: nowrap; color: #ff5f8f; -webkit-text-stroke: .14em #fff; paint-order: stroke fill; }
+#banner span { display: inline-block; margin-top: 14px; padding: 6px 20px; border-radius: 99px; background: #fff; color: #6b3650; font-size: 20px; font-weight: 600; }
+
+#touch { position: fixed; inset: 0; pointer-events: none; }
+#stick { position: absolute; left: 28px; bottom: 34px; width: 120px; height: 120px; border-radius: 50%; background: rgba(255,255,255,.14); }
+#stick i { position: absolute; left: 35px; top: 35px; width: 50px; height: 50px; border-radius: 50%; background: rgba(255,255,255,.55); }
+#petBtn { padding: 0; position: absolute; right: 28px; bottom: 60px; width: 96px; height: 96px; border-radius: 50%; pointer-events: auto; font-size: 17px; opacity: .35; }
+#petBtn.on { opacity: 1; }
+
+#menu { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; text-align: center; background: radial-gradient(ellipse at 50% 45%, rgba(5,6,12,.25), rgba(3,4,8,.85)); transition: opacity .5s; }
+#menu.gone { opacity: 0; pointer-events: none; visibility: hidden; transition: opacity .5s, visibility 0s .5s; }
+#menu.day { background: radial-gradient(ellipse at 50% 45%, rgba(60,30,70,.35), rgba(60,30,70,.7)); }
+h1 { margin: 0; font-size: clamp(54px, 12vw, 150px); line-height: .95; font-weight: 800; letter-spacing: -.02em; }
+/* Titeln går från grotta till äng */
+h1 span:nth-child(1) { color: #55607f; }
+h1 span:nth-child(2) { color: #b7a9cf; }
+h1 span:nth-child(3) { color: #ff9dbb; }
+#lead { margin: 0 0 14px; font-size: clamp(18px, 2.2vw, 23px); color: #c9cfe4; }
+#menu.day #lead { color: #fff; }
+button { font: inherit; font-size: 22px; font-weight: 700; border: 0; border-radius: 99px; padding: 14px 34px; background: #ffd98a; color: #43290c; cursor: pointer; transition: transform .15s; }
+button:hover { transform: scale(1.05); }
+button:focus-visible { outline: 4px solid #fff; outline-offset: 3px; }
+#restart { background: rgba(255,255,255,.16); color: #fff; font-size: 17px; padding: 10px 24px; }
+#keys { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px; margin: 20px 0 0; font-size: 16px; color: #aab2cc; }
+#keys div { display: flex; gap: 8px; }
+#keys dt { font-weight: 700; color: #fff; }
+#keys dd { margin: 0; }
+#keysTouch { display: none; color: #aab2cc; }
+.small { margin: 0; font-size: 15px; color: #aab2cc; }
+#menu.day :is(.small, #keys, #keysTouch) { color: #f3e6f2; }
+body.touch #keys { display: none; }
+body.touch #keysTouch { display: block; }
+@media (max-width: 600px) { #friends { gap: 6px; } #friends i { width: 40px; height: 40px; } }
+@media (max-height: 480px) { #menu { gap: 8px; } h1 { font-size: 56px; } .small { display: none; } #keys { margin-top: 4px; } }
